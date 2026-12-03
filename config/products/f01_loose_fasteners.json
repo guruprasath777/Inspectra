@@ -1,0 +1,19 @@
+{
+  "id": "F01",
+  "name": "Loose fasteners (Identify)",
+  "description": "Not an assembly: the parts the Identify tab learns to name, lying loose on a table. Hex nut, plain hex bolt and hex flange bolt (washer face under the head). Box each whole part, shank included. Photos are named f01_0001.jpg and so on; the expected counts below only match the reference photo, which has one of each.",
+  "mode": "count",
+  "reference_image": "f01_ref_0001.jpg",
+  "reference_resolution": [576, 1280],
+  "match_on": "variant",
+  "components": [
+    { "id": "F1", "name": "Hex nut", "category": "nut", "variant": "hex_nut" },
+    { "id": "F2", "name": "Hex bolt", "category": "bolt", "variant": "hex_bolt" },
+    { "id": "F3", "name": "Hex flange bolt", "category": "bolt", "variant": "flange_bolt" }
+  ],
+  "counts": [
+    { "component": "F1", "expected": 1, "location": "Anywhere on the table" },
+    { "component": "F2", "expected": 1, "location": "Anywhere on the table" },
+    { "component": "F3", "expected": 1, "location": "Anywhere on the table" }
+  ]
+}

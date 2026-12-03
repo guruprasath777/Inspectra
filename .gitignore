@@ -1,0 +1,42 @@
+# Python environment and cache (recreate with: pip install -r requirements.txt)
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Training data, captured images and annotations (large, and photos of real parts)
+datasets/
+data/images/
+data/annotations/
+
+# Trained models, weights and training runs (large binary files)
+models/
+weights/
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Web app dependencies and build output
+node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# Local tool output
+graphify-out/
+.claude/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Archives and OS files
+*.zip
+Thumbs.db
+desktop.ini
+
+# Runtime inspection logs
+data/*.jsonl

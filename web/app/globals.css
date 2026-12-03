@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: the operator toggles it, and it persists. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Palette from design-system/inspectra/MASTER.md ("Industrial slate + stock
+ * green", Minimalism & Swiss, density 8/10).
+ *
+ * One deviation from the generated file, deliberately: MASTER pairs accent
+ * #059669 with BLACK text because white on it is only 3.8:1. Black-on-green
+ * buttons read as a warning, so the accent is darkened to #047857, which
+ * carries white text at 5.5:1 and keeps the same hue.
+ *
+ * Status colours are a separate ramp from the brand accent — on this screen
+ * green/red MEAN something, so they must never be spent on decoration.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f8fafc;
+  --fg: #0f172a;
+  --card: #ffffff;
+  --card-fg: #0f172a;
+  --muted: #f2f3f4;
+  --muted-fg: #475569;
+  --border: #e6e8ea;
+  --border-strong: #cbd5e1;
+  --primary: #334155;
+  --primary-fg: #ffffff;
+  --accent: #047857;
+  --accent-fg: #ffffff;
+  --ring: #334155;
+
+  --pass: #047857;
+  --pass-bg: #ecfdf5;
+  --pass-border: #a7f3d0;
+  --fail: #b91c1c;
+  --fail-bg: #fef2f2;
+  --fail-border: #fecaca;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --info: #6d28d9;
+  --info-bg: #f5f3ff;
+  --info-border: #ddd6fe;
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 6px rgb(15 23 42 / 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0b1220;
+  --fg: #e2e8f0;
+  --card: #131c2e;
+  --card-fg: #e2e8f0;
+  --muted: #1b2438;
+  --muted-fg: #94a3b8;
+  --border: #24304a;
+  --border-strong: #3b4a6b;
+  --primary: #cbd5e1;
+  --primary-fg: #0f172a;
+  --accent: #10b981;
+  --accent-fg: #05201a;
+  --ring: #38bdf8;
+
+  --pass: #34d399;
+  --pass-bg: #06281f;
+  --pass-border: #115e4a;
+  --fail: #f87171;
+  --fail-bg: #2a1112;
+  --fail-border: #7f1d1d;
+  --warn: #fbbf24;
+  --warn-bg: #2a1d05;
+  --warn-border: #78350f;
+  --info: #a78bfa;
+  --info-bg: #1e1638;
+  --info-border: #4c1d95;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 8px rgb(0 0 0 / 0.45);
+}
+
+/* `inline` so utilities resolve the var at use-time and follow .dark. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-card: var(--card);
+  --color-card-fg: var(--card-fg);
+  --color-muted: var(--muted);
+  --color-muted-fg: var(--muted-fg);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-ring: var(--ring);
+
+  --color-pass: var(--pass);
+  --color-pass-bg: var(--pass-bg);
+  --color-pass-line: var(--pass-border);
+  --color-fail: var(--fail);
+  --color-fail-bg: var(--fail-bg);
+  --color-fail-line: var(--fail-border);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-line: var(--warn-border);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-line: var(--info-border);
+
+  --font-sans: var(--font-fira-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, "Cascadia Mono", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Focus must stay visible — the console is usable from a keyboard at a
+     workstation where the mouse is often occupied. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Tabular figures everywhere numbers change in place, so confidence
+     readouts don't jitter as they update. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .card {
+    background-color: var(--card);
+    color: var(--card-fg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+/* Motion dial 3/10 — subtle by default, gone entirely when asked. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.live-dot {
+  animation: pulse-ring 2s ease-in-out infinite;
+}

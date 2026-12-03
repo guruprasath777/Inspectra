@@ -1,0 +1,9 @@
+# Keep bulk data out of the knowledge graph: thousands of images would be slow and costly
+# to extract and add nothing about how the code works.
+datasets/
+runs/
+models/
+data/annotations/
+data/images/p02_0*
+data/images/capture_*
+data/images/f01_0*

@@ -1,0 +1,16 @@
+{
+  "id": "P02",
+  "name": "Mettal Stone 7296 plug adapter",
+  "description": "5 A / 250 V multi-pin plug adapter with a red fuse carrier. Checked on its back plate, which is held to the front shell by four screws, one in each corner. Handheld photos in any pose, checked by count: the detector must find all four screws.",
+  "mode": "count",
+  "reference_image": "p02_ref_0001.jpg",
+  "reference_resolution": [1280, 576],
+  "match_on": "variant",
+  "accept_confidence": 0.4,
+  "components": [
+    { "id": "C01", "name": "Back-plate screw", "category": "screw", "variant": "screw" }
+  ],
+  "counts": [
+    { "component": "C01", "expected": 4, "location": "Back plate, one in each corner" }
+  ]
+}
